@@ -4,72 +4,110 @@
 
 基于 [Hal Stack](https://github.com/openclaw/openclaw) 最佳实践，5 分钟完成从 0 到 1 的部署。
 
-## 功能
+## 最短启动路径（3 步）
 
-✅ **一键创建核心文件** — AGENTS.md / SOUL.md / USER.md / SESSION-STATE.md / HEARTBEAT.md / TOOLS.md  
-✅ **初始化目录结构** — memory/ 和 ~/self-improving/ 三层记忆系统  
-✅ **预置模板** — 所有文件都包含完整模板，开箱即用  
-✅ **可选安装增强技能** — memory-tiering / context-monitor / heartbeat-manager  
-
-## 安装
+### Step 1: 安装
 
 ```bash
+# 通过 skillhub 安装
 skillhub install openclaw-starter
-```
 
-或手动安装：
-```bash
+# 或手动克隆
 git clone https://github.com/Kris/openclaw-starter.git
+cd openclaw-starter
 ```
 
-## 使用方法
-
-### 方式 1：自动初始化（推荐）
+### Step 2: 初始化
 
 ```bash
-# 在空目录或现有项目中运行
+# 一键创建工作区
+./scripts/setup.sh
+```
+
+或在空目录中运行：
+```bash
 openclaw-starter init
 ```
 
-这将创建：
+### Step 3: 填写配置
+
+编辑两个文件即可启动：
+
+| 文件 | 填写内容 | 作用 |
+|------|---------|------|
+| `SOUL.md` | AI 名称、性格、回复风格 | 定义你的 AI 是谁 |
+| `USER.md` | 你的姓名、偏好、目标 | 让 AI 认识你 |
+
+完成！你的 AI Agent 已就绪。
+
+---
+
+## 初始化文件一览
+
+运行 `setup.sh` 后会创建以下文件：
+
+### 核心工作区文件
+
 ```
 .
-├── AGENTS.md              # 运行规则、WAL协议、学习规则
-├── SOUL.md                # AI身份、性格、回复风格
-├── USER.md                # 用户信息、偏好、目标
-├── SESSION-STATE.md       # 活跃工作记忆（WAL目标）
-├── HEARTBEAT.md           # 定期自检清单
-├── TOOLS.md               # 工具配置、别名
-├── MEMORY.md              # 精选长期记忆（空模板）
-└── memory/
-    ├── working-buffer.md  # 危险区日志
-    └── heartbeat-state.json  # 心跳状态追踪
+├── AGENTS.md              # 📋 运行规则与协议
+│   ├── 每会话必读清单
+│   ├── WAL 协议（先写后回）
+│   ├── Working Buffer 协议（危险区保护）
+│   ├── 压缩恢复协议（醒来不懵）
+│   └── 学习规则（3次晋升/30天降级/90天归档）
+│
+├── SOUL.md                # 🎭 AI 身份定义
+│   ├── 你是谁（名称、物种、气质）
+│   ├── 核心原则（先理解再轻推/不迎合幻想）
+│   └── 回复风格（短句/停顿感/像真人聊天）
+│
+├── USER.md                # 👤 用户信息
+│   ├── 基本资料（姓名、时区、MBTI）
+│   ├── 重要背景（职业、目标、价值观）
+│   └── 活跃项目（当前在忙什么）
+│
+├── SESSION-STATE.md       # 📝 活跃工作记忆（RAM）
+│   ├── 当前焦点（正在做什么）
+│   ├── 待处理事项（记住的决策/纠正）
+│   └── 本次会话偏好（临时设置）
+│
+├── HEARTBEAT.md           # 💓 定期自检清单
+│   ├── 主动行为检查
+│   ├── 安全检查
+│   ├── 自我修复
+│   └── 记忆维护
+│
+├── TOOLS.md               # 🔧 工具配置
+│   ├── API 密钥/凭证
+│   ├── 别名和快捷方式
+│   └── 环境特定设置
+│
+├── MEMORY.md              # 🧠 精选长期记忆
+│   └── 跨会话保留的核心记忆
+│
+└── memory/                # 📁 每日日志目录
+    ├── working-buffer.md  # 危险区日志（上下文>60%时记录）
+    ├── heartbeat-state.json  # 心跳状态追踪
+    └── 2026-04-20.md      # 每日原始记录（自动创建）
 ```
 
-并创建 `~/self-improving/` 目录：
+### 自改进系统目录
+
 ```
 ~/self-improving/
-├── memory.md              # HOT层（≤100行）
-├── corrections.md         # 最近50条纠正
-├── index.md               # 主题索引
-├── heartbeat-state.md     # 心跳状态
+├── memory.md              # 🔥 HOT层（最近、最常用的规则，≤100行）
+├── corrections.md         # ❌ 最近50条纠正（从错误中学习）
+├── index.md               # 📇 主题索引（快速定位记忆）
+├── heartbeat-state.md     # 💓 自改进心跳状态
 ├── projects/              # 项目专属模式
-├── domains/               # 领域专属
-└── archive/               # COLD归档
+├── domains/               # 领域专属知识
+└── archive/               # 🧊 COLD归档（90天未用自动降级至此）
 ```
 
-### 方式 2：交互式配置
+---
 
-```bash
-openclaw-starter init --interactive
-```
-
-会询问：
-- AI 名称和性格
-- 用户姓名和偏好
-- 是否安装增强技能
-
-## 核心协议速查
+## 核心机制速查
 
 ### WAL 协议（Write-Ahead Log）
 
@@ -95,6 +133,8 @@ openclaw-starter init --interactive
 2. 再读 `SESSION-STATE.md`
 3. 提取内容 → 报告："已恢复，上次我们在聊 X"
 
+---
+
 ## 可选增强技能
 
 安装后可自动化管理：
@@ -112,6 +152,8 @@ skillhub install heartbeat-manager
 # 自动恢复上下文
 skillhub install context-recovery
 ```
+
+---
 
 ## 快速开始清单
 
@@ -134,6 +176,8 @@ skillhub install context-recovery
 - [ ] 安装 context-monitor（自动上下文监控）
 - [ ] 安装 heartbeat-manager（自动 Heartbeat 执行）
 
+---
+
 ## 核心口诀
 
 ```
@@ -144,25 +188,6 @@ WAL先行：收到纠正先写文件，再回复
 Heartbeat：无事项 OK，有事项直接报
 安全检查：共享频道发之前，三问隐私
 ```
-
-## 文件模板详情
-
-### AGENTS.md 包含
-- 每会话必读清单
-- WAL 协议详解
-- Working Buffer 协议
-- 压缩恢复协议
-- 学习规则（3次晋升/30天降级/90天归档）
-
-### SOUL.md 包含
-- AI 身份定义
-- 核心原则（先理解再轻推/不迎合幻想）
-- 回复风格（短句/停顿感）
-
-### USER.md 包含
-- 用户基本信息
-- 重要背景
-- 活跃项目
 
 ## License
 
