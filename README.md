@@ -13,8 +13,8 @@
 skillhub install openclaw-starter
 
 # 或手动克隆
-git clone https://github.com/Kris/openclaw-starter.git
-cd openclaw-starter
+git clone https://github.com/shuyue426/kclaw-starter.git
+cd kclaw-starter
 ```
 
 ### Step 2: 初始化
