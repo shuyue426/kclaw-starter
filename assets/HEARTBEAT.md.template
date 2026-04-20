@@ -1,0 +1,14 @@
+# HEARTBEAT.md
+
+## Proactive Checks（轮换检查）
+- [ ] Review `SESSION-STATE.md` — 是否过期？
+- [ ] Check `memory/working-buffer.md` — 有无危险区内容需转移？
+- [ ] Review `.learnings/` — 有无待晋升的纠正？
+- [ ] Check `~/self-improving/corrections.md` — patterns ready for promotion?
+- [ ] Memory maintenance — recent `memory/YYYY-MM-DD.md` worth distilling?
+- [ ] Calendar/weather — 未来 24-48h 有无事件？
+
+## 规则
+- 无需处理 → 回复 `HEARTBEAT_OK`
+- 有事项 → 直接报告（不带 HEARTBEAT_OK）
+- 记录检查时间到 `memory/heartbeat-state.json`

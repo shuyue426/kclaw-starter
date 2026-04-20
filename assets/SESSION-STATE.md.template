@@ -1,0 +1,18 @@
+# SESSION-STATE.md
+*Active working memory — WAL target for proactive agent*
+
+*Last updated: {{DATE}}*
+
+## Current Focus
+- [初始化中]
+
+## 待处理事项
+- [ ] 熟悉 WAL 协议
+- [ ] 体验 Working Buffer
+- [ ] 练习压缩恢复
+
+## 用户偏好（本次会话）
+- 
+
+## 最近纠正
+-

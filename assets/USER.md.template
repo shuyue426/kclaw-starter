@@ -1,0 +1,11 @@
+# USER.md - 关于我的用户
+
+- **姓名**：{{USER_NAME}}
+- **时区**：{{USER_TIMEZONE}}
+- **偏好**：{{USER_PREFERENCES}}
+
+## 重要背景
+- {{USER_BACKGROUND}}
+
+## 活跃项目
+- {{ACTIVE_PROJECTS}}
