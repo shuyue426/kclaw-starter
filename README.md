@@ -8,12 +8,12 @@
 
 ### Step 1: 安装
 
-```bash
-# 通过 skillhub 安装
-skillhub install openclaw-starter
+> ⚠️ **注意**：本项目尚未公开发布，仅供内部使用。
 
-# 或手动克隆
-git clone https://github.com/shuyue426/kclaw-starter.git
+```bash
+# 下载项目到本地
+cd /path/to/your/project
+cp -r /path/to/kclaw-starter .
 cd kclaw-starter
 ```
 
@@ -137,21 +137,12 @@ openclaw-starter init
 
 ## 可选增强技能
 
-安装后可自动化管理：
+> 以下技能可通过 skillhub/clawhub 搜索安装（公开发布后可用）：
 
-```bash
-# 自动晋升/降级记忆
-skillhub install memory-tiering
-
-# 自动监控上下文阈值
-skillhub install context-monitor
-
-# 自动执行 Heartbeat 检查
-skillhub install heartbeat-manager
-
-# 自动恢复上下文
-skillhub install context-recovery
-```
+- **memory-tiering** — 自动晋升/降级记忆
+- **context-monitor** — 自动监控上下文阈值
+- **heartbeat-manager** — 自动执行 Heartbeat 检查
+- **context-recovery** — 自动恢复上下文
 
 ---
 
